@@ -145,34 +145,32 @@ td.amt{color:var(--ink3);font-size:12.5px}
 <script>
 // 有渠道 API 的 ADX 家族 —— 由每日 16:35「ADX 金额差异巡检」自动写入，只读展示
 window.DASH_API = {
-  cutoff: "2026-11-29",
-  window: "11-25 ~ 11-29（对账数据仅保留 5 天）",
-  ready: "11-29 的对账数据已写入，本页为 11-29 结论",
-  days: ["11-25","11-26","11-27","11-28","11-29"],
+  cutoff: "2026-11-30",
+  window: "11-26 ~ 11-30（对账数据仅保留 5 天）",
+  ready: "11-30 的对账数据已写入，本页为 11-30 结论",
+  days: ["11-26","11-27","11-28","11-29","11-30"],
   families: [
-    {name:"topon",       th:3, gaps:[-0.91,-1.10,-1.14,-1.16,-1.18], api:1403.58, ours:1387.00, note:""},
-    {name:"lacuna",      th:3, gaps:[-1.37,0.30,-2.76,-2.42,-3.20],  api:471.56,  ours:456.45,  note:""},
-    {name:"mintos",      th:3, gaps:[-0.54,-1.21,-0.82,-1.09,-0.97], api:372.74,  ours:369.14,  note:""},
-    {name:"lechance",    th:3, gaps:[-0.99,0.66,-0.17,0.37,-13.04],  api:373.79,  ours:325.03,  note:""},
-    {name:"leapmob",     th:3, gaps:[-0.95,-0.33,-0.42,0.05,1.22],   api:161.75,  ours:163.72,  note:""},
-    {name:"rtbsape",     th:3, gaps:[-1.66,-0.62,-0.73,-0.50,-0.83], api:9.48,    ours:9.40,    note:""},
-    {name:"roockmobile", th:3, gaps:[-0.51,-0.40,-0.42,-0.38,-0.48], api:246.35,  ours:245.17,  note:""},
-    {name:"smaato",      th:3, gaps:[-1.47,-2.28,-1.90,-1.04,-1.00], api:512.77,  ours:507.64,  note:""},
-    {name:"algorix",     th:3, gaps:[-0.10,-0.29,-0.37,-0.41,-0.38], api:1485.22, ours:1479.60, note:""},
-    {name:"advlion",     th:3, gaps:[-0.76,-0.40,-0.23,-0.24,-0.37], api:238.34,  ours:237.45,  note:""},
-    {name:"verve",       th:3, gaps:[0,0,0,0,0],                     api:0,       ours:318.59,  note:"API 金额列空白，数据未能拉取，无法计算 gap"},
-    {name:"intenze",     th:5, gaps:[5.14,4.02,7.85,23.97,2.67],     api:20.26,   ours:20.80,   note:""},
-    {name:"edge226",     th:3, gaps:[27.99,29.59,81.93,103.95,110.49], api:1125.44, ours:2368.95, note:""},
-    {name:"intsig",      th:3, gaps:[-0.48,-0.47,-0.15,-0.32,-0.94], api:242.38,  ours:240.11,  note:""},
-    {name:"bidmatrix",   th:3, gaps:[-0.33,-0.08,-0.24,-0.15,-0.22], api:306.29,  ours:305.63,  note:""},
-    {name:"orangestorm", th:3, gaps:[-0.56,-0.15,0.00,-0.06,-0.04],  api:79.31,   ours:79.28,   note:""}
+    {name:"topon",       th:3, gaps:[-1.10,-1.14,-1.16,-1.18,-1.36], api:1115.34, ours:1100.14, note:""},
+    {name:"lacuna",      th:3, gaps:[0.30,-2.76,-2.42,-3.20,0.07],   api:349.16,  ours:349.42,  note:""},
+    {name:"mintos",      th:3, gaps:[-1.21,-0.82,-1.09,-0.97,-0.99], api:275.18,  ours:272.46,  note:""},
+    {name:"lechance",    th:3, gaps:[0.66,-0.17,0.37,-13.04,0.32],   api:382.80,  ours:384.02,  note:""},
+    {name:"leapmob",     th:3, gaps:[-0.33,-0.42,0.05,1.22,1.16],    api:138.54,  ours:140.15,  note:""},
+    {name:"rtbsape",     th:3, gaps:[-0.62,-0.73,-0.50,-0.83,-0.92], api:10.15,   ours:10.06,   note:""},
+    {name:"roockmobile", th:3, gaps:[-0.40,-0.42,-0.38,-0.48,-0.33], api:294.19,  ours:293.22,  note:""},
+    {name:"smaato",      th:3, gaps:[-2.28,-1.90,-1.04,-1.00,-0.62], api:526.55,  ours:523.31,  note:""},
+    {name:"algorix",     th:3, gaps:[-0.29,-0.37,-0.41,-0.38,-0.57], api:1094.16, ours:1087.95, note:""},
+    {name:"advlion",     th:3, gaps:[-0.40,-0.23,-0.24,-0.37,-0.37], api:185.40,  ours:184.71,  note:""},
+    {name:"verve",       th:3, gaps:[0.07,0.36,0.12,-0.28,-0.22],    api:133.38,  ours:133.08,  note:""},
+    {name:"intenze",     th:5, gaps:[4.02,7.85,23.97,2.67,2.29],     api:32.30,   ours:33.04,   note:""},
+    {name:"edge226",     th:3, gaps:[-0.02,-0.06,-0.02,-0.03,-0.06], api:950.67,  ours:950.13,  note:""},
+    {name:"intsig",      th:3, gaps:[-0.47,-0.15,-0.32,-0.46,0.02],  api:276.56,  ours:276.61,  note:""},
+    {name:"bidmatrix",   th:3, gaps:[-0.08,-0.24,-0.15,-0.22,-0.13], api:340.87,  ours:340.44,  note:""},
+    {name:"orangestorm", th:3, gaps:[-0.15,0.00,-0.06,-0.04,0.02],   api:49.07,   ours:49.08,   note:""}
   ],
   concl: [
-    {name:"edge226", text:" 连续 5 天比我们数据少，gap 分别为 27.99%、29.59%、81.93%、103.95%、110.49%。"},
     {name:"lacuna", text:" 11-29 比我们数据多，gap 为 3.20%。"},
     {name:"lechance", text:" 11-29 比我们数据多，gap 为 13.04%。"},
-    {name:"intenze", text:" 11-25、11-27、11-28 比我们数据少，gap 分别为 5.14%、7.85%、23.97%。"},
-    {name:"verve", text:" API 数据未能拉取，无法计算 gap。"}
+    {name:"intenze", text:" 连续 2 天比我们数据少，gap 分别为 7.85%、23.97%。"}
   ]
 };
 
