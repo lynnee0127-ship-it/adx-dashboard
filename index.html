@@ -180,25 +180,25 @@ window.DASH_API = {
 <script>
 // 无渠道 API 的 ADX 家族 —— ADX 对数结果，只读展示
 window.DASH_NOAPI = {
-  cutoff: "2026-12-02",
+  cutoff: "2026-12-03",
   families: [
-    {name:"mobupps", lastPartner:"11-17", lastOurs:"12-02", blank:15, firstDate:"11-18", first:1431.23, last:381, pct:-73.38, note:"11-18 起对方 Revenue 列空白；停更前 11-17 gap 在阈值内"},
-    {name:"geniee", lastPartner:"11-26", lastOurs:"12-02", blank:6, firstDate:"11-27", first:92.26, last:59.08, pct:-35.96, note:"对方 11-27 起未更新；11-26 gap 在阈值内"},
-    {name:"speeddata", lastPartner:"11-30", lastOurs:"12-02", blank:2, firstDate:"12-01", first:17.65, last:6.2, pct:-64.87, note:"双方量级过小，参考意义有限"},
-    {name:"apkpure", lastPartner:"12-01", lastOurs:"12-02", blank:1, firstDate:"12-02", first:193.36, last:193.36, pct:0, note:"对方收入已更新至 12-01"},
-    {name:"mobikok", lastPartner:"11-22", lastOurs:"12-02", blank:10, firstDate:"11-23", first:330.07, last:40.8, pct:-87.64, note:""},
-    {name:"display_adx", lastPartner:"11-30", lastOurs:"12-02", blank:2, firstDate:"12-01", first:91.71, last:101.15, pct:10.29, note:""},
-    {name:"flatads", lastPartner:"11-29", lastOurs:"12-02", blank:3, firstDate:"11-30", first:4041.28, last:1840.29, pct:-54.46, note:""}
+    {name:"mobupps", lastPartner:"11-17", lastOurs:"12-03", blank:16, firstDate:"11-18", first:1431.23, last:380.49, pct:-73.42, note:"11-18 起对方 Revenue 列空白；停更前 11-17 gap 在阈值内"},
+    {name:"geniee", lastPartner:"12-03", lastOurs:"12-03", blank:0, firstDate:"12-03", first:60.95, last:60.95, pct:0, note:"对方已恢复更新至 12-03"},
+    {name:"speeddata", lastPartner:"11-30", lastOurs:"12-03", blank:3, firstDate:"12-01", first:17.65, last:21.3, pct:20.68, note:"双方量级过小，参考意义有限"},
+    {name:"apkpure", lastPartner:"12-01", lastOurs:"12-03", blank:2, firstDate:"12-02", first:193.36, last:188.12, pct:0, note:"对方收入已更新至 12-01"},
+    {name:"mobikok", lastPartner:"12-02", lastOurs:"12-03", blank:1, firstDate:"12-03", first:50.57, last:50.57, pct:0, note:"对方已更新至 12-02"},
+    {name:"display_adx", lastPartner:"11-30", lastOurs:"12-03", blank:3, firstDate:"12-01", first:91.71, last:96.67, pct:5.41, note:""},
+    {name:"flatads", lastPartner:"11-29", lastOurs:"12-03", blank:4, firstDate:"11-30", first:4041.28, last:1594.24, pct:-60.55, note:""}
   ],
   concl: [
-    {name:"mobupps", text:" 近 15 天未更新数据，消耗下降约 73.38%。"},
-    {name:"geniee", text:" 近 6 天未更新数据，消耗下降约 35.96%。"},
-    {name:"mobikok", text:" 近 10 天未更新数据，消耗下降约 87.64%。 停更前 cost gap 连续走阔，11-20 我方比对方少 6.10%、11-21 少 28.72%、11-22 少 44.15%。"},
-    {name:"flatads", text:" 近 3 天未更新数据，消耗下降约 54.46%。"},
+    {name:"mobupps", text:" 近 16 天未更新数据，消耗下降约 73.42%。"},
+    {name:"speeddata", text:" 近 3 天未更新数据，消耗上涨约 20.68%。 11-30 我方比对方多 256.31%，量级过小，参考意义有限。"},
+    {name:"display_adx", text:" 近 3 天未更新数据，消耗上涨约 5.41%。"},
+    {name:"flatads", text:" 近 4 天未更新数据，消耗下降约 60.55%。"},
     {kind:"note", text:"未达标 3 家"},
-    {name:"speeddata", text:" 只差 2 天未达 3 天；双方量级过小，参考意义有限。"},
-    {name:"apkpure", text:" 对方收入已更新至 12-01，只差 1 天未达 3 天。"},
-    {name:"display_adx", text:" 只差 2 天未达 3 天。"}
+    {name:"geniee", text:" 对方已恢复更新至 12-03，无空白间隔。"},
+    {name:"apkpure", text:" 只差 1 天未达 3 天。"},
+    {name:"mobikok", text:" 只差 1 天未达 3 天。"}
   ]
 };
 
