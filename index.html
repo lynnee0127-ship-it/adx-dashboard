@@ -229,7 +229,7 @@ document.getElementById('thA').innerHTML = `<tr>
 
 let sync=0, cont=0, rec=0;
 (API.families||[]).forEach(f=>{
-  const over = f.gaps.map(g=>Math.abs(g) >= f.th);
+  const over = f.gaps.map(g=>g!=null && Math.abs(g) >= f.th);
   const lastOver = over[over.length-1];
   let run=0; for(let i=over.length-1;i>=0;i--){ if(over[i]) run++; else break; }
   const hadOver = over.some((v,i)=>v && i<over.length-1);
@@ -242,6 +242,7 @@ let sync=0, cont=0, rec=0;
   const tr=document.createElement('tr');
   let html = `<td>${f.name}${f.note? ' <span class="tag amber" style="margin-left:6px">未结算</span>':''}</td>`;
   f.gaps.forEach(g=>{
+    if(g==null){ html += `<td class="gap cold">—</td>`; return; }
     const hot = Math.abs(g) >= f.th;
     html += `<td class="gap ${hot?'hot':'cold'}">${(g>0?'+':'')}${g.toFixed(2)}%</td>`;
   });
