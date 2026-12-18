@@ -236,9 +236,11 @@ let sync=0, cont=0, rec=0;
   let run=0; for(let i=over.length-1;i>=0;i--){ if(over[i]) run++; else break; }
   const hadOver = over.some((v,i)=>v && i<over.length-1);
   const tags=[];
+  const lastNull = (f.gaps[f.gaps.length-1]===null||f.gaps[f.gaps.length-1]===undefined);
   if(lastOver){ tags.push({c:'red', t:'需同步'}); sync++; }
   if(run>=2){ tags.push({c:'red', t:'连续 '+run+' 天'}); cont++; }
-  if(hadOver && !lastOver){ tags.push({c:'green', t:'已恢复正常'}); rec++; }
+  if(hadOver && lastNull){ tags.push({c:'amber', t:'待复核'}); }
+  else if(hadOver && !lastOver){ tags.push({c:'green', t:'已恢复正常'}); rec++; }
   if(!tags.length) tags.push({c: f.note? 'amber':'grey', t: f.note? '未结算':'正常'});
 
   const tr=document.createElement('tr');
