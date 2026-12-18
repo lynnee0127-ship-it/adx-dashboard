@@ -239,7 +239,7 @@ let sync=0, cont=0, rec=0;
   const lastNull = (f.gaps[f.gaps.length-1]===null||f.gaps[f.gaps.length-1]===undefined);
   if(lastOver){ tags.push({c:'red', t:'需同步'}); sync++; }
   if(run>=2){ tags.push({c:'red', t:'连续 '+run+' 天'}); cont++; }
-  if(hadOver && lastNull){ tags.push({c:'amber', t:'待复核'}); }
+  if(hadOver && lastNull){ tags.push({c:'amber', t:'未结算'}); }
   else if(hadOver && !lastOver){ tags.push({c:'green', t:'已恢复正常'}); rec++; }
   if(!tags.length) tags.push({c: f.note? 'amber':'grey', t: f.note? '未结算':'正常'});
 
