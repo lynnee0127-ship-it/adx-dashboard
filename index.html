@@ -143,38 +143,38 @@ td.amt{color:var(--ink3);font-size:12.5px}
 
 <!-- 两个定时任务每天写这两个文件；页面只读 -->
 <script>
-// 有渠道 API 的 ADX 家族 —— ADX 金额差异巡检结果，只读展示
+// 有渠道 API 的 ADX 家族 —— 金额差异巡检，只读展示
 window.DASH_API = {
-  cutoff: "2026-12-27",
-  window: "12-23 ~ 12-27（对账数据仅保留 5 天）",
-  ready: "对账数据已更新至 12-27，窗口含周末两天，数据齐全",
-  days: ["12-23", "12-24", "12-25", "12-26", "12-27"],
+  cutoff: "2026-12-28",
+  window: "12-24 ~ 12-28（对账数据仅保留 5 天）",
+  ready: "本次对账已含目标日 12-28 数据",
+  days: ["12-24","12-25","12-26","12-27","12-28"],
   families: [
-    {name:"topon", th:3, gaps:[-3.00, -3.20, -4.87, -4.73, -2.30], api:1150.83, ours:1124.39, note:""},
-    {name:"lacuna", th:3, gaps:[2.51, 0.61, 1.36, 0.87, -0.74], api:400.45, ours:397.50, note:""},
-    {name:"mindtos", th:3, gaps:[-0.63, -0.51, -0.67, -0.71, -0.44], api:420.40, ours:418.56, note:""},
-    {name:"lechance", th:3, gaps:[1.04, 1.25, 0.77, 1.22, 0.75], api:574.02, ours:578.33, note:""},
-    {name:"leapmob", th:3, gaps:[-6.82, -5.29, -6.02, -5.36, -2.65], api:37.77, ours:36.77, note:""},
-    {name:"rtbsape", th:3, gaps:[0.40, 0.39, -0.05, -0.43, -0.31], api:14.13, ours:14.09, note:""},
-    {name:"roockmobile", th:3, gaps:[-0.12, 0.29, 0.06, 0.15, 0.15], api:132.81, ours:133.01, note:""},
-    {name:"smaato", th:3, gaps:[-0.04, -0.03, 0.01, -0.05, -0.13], api:940.97, ours:939.70, note:""},
-    {name:"algorix", th:3, gaps:[-0.56, -0.51, -0.64, -0.51, -0.45], api:979.18, ours:974.81, note:""},
-    {name:"advlion", th:3, gaps:[-0.81, -1.46, -9.81, -10.30, -4.65], api:58.65, ours:55.92, note:""},
-    {name:"verve", th:3, gaps:[-0.21, -0.25, -0.03, -0.34, -0.39], api:86.38, ours:86.04, note:""},
-    {name:"intenze", th:5, gaps:[180.00, 172.73, 16.67, 18.82, 17.46], api:1.26, ours:1.48, note:"金额量级只到分级"},
-    {name:"edge226", th:3, gaps:[1.69, 2.71, 4.55, 3.35, 4.36], api:353.83, ours:369.27, note:""},
-    {name:"intsig", th:3, gaps:[1.04, 0.94, 0.31, 0.46, -0.33], api:85.34, ours:85.06, note:""},
-    {name:"bidmatrix", th:3, gaps:[0.26, 0.15, 0.21, 0.19, 0.16], api:228.16, ours:228.54, note:""},
-    {name:"orangestorm", th:3, gaps:[-0.28, -0.23, -0.16, -0.19, -0.21], api:127.67, ours:127.40, note:""},
-    {name:"fliwe", th:3, gaps:[2.46, -0.16, 1.07, 1.03, -4.30], api:73.23, ours:70.08, note:""}
+    {name:"topon", th:3, gaps:[-3.20,-4.87,-4.73,-2.30,-2.00], api:1082.05, ours:1060.38, note:""},
+    {name:"lacuna", th:3, gaps:[0.61,1.36,0.87,-0.74,-0.58], api:353.42, ours:351.37, note:""},
+    {name:"mindtos", th:3, gaps:[-0.51,-0.67,-0.71,-0.44,-0.43], api:441.76, ours:439.86, note:""},
+    {name:"lechance", th:3, gaps:[1.25,0.77,1.22,0.75,1.13], api:442.55, ours:447.53, note:""},
+    {name:"leapmob", th:3, gaps:[-5.29,-6.02,-5.36,-2.65,-1.11], api:28.90, ours:28.58, note:""},
+    {name:"rtbsape", th:3, gaps:[0.39,-0.05,-0.43,-0.31,0.67], api:20.51, ours:20.65, note:""},
+    {name:"roockmobile", th:3, gaps:[0.29,0.06,0.15,0.15,0.03], api:107.64, ours:107.67, note:""},
+    {name:"smaato", th:3, gaps:[-0.03,0.01,-0.05,-0.13,-0.17], api:1272.89, ours:1270.70, note:""},
+    {name:"algorix", th:3, gaps:[-0.51,-0.64,-0.51,-0.45,-0.46], api:1042.30, ours:1037.46, note:""},
+    {name:"advlion", th:3, gaps:[-1.46,-9.81,-10.30,-4.65,-5.11], api:50.07, ours:47.51, note:""},
+    {name:"verve", th:3, gaps:[-0.25,-0.03,-0.34,-0.39,-0.32], api:84.37, ours:84.10, note:""},
+    {name:"intenze", th:5, gaps:[172.73,16.67,18.82,17.46,5.70], api:1.58, ours:1.67, note:"12-24 标注未结算完整，该日金额可能偏低，结论待结算后复核"},
+    {name:"edge226", th:3, gaps:[2.71,4.55,3.35,4.36,2.61], api:538.63, ours:552.70, note:""},
+    {name:"intsig", th:3, gaps:[0.94,0.31,0.46,0.21,-0.34], api:78.76, ours:78.49, note:""},
+    {name:"bidmatrix", th:3, gaps:[0.15,0.21,0.19,0.16,0.20], api:240.86, ours:241.34, note:""},
+    {name:"orangestorm", th:3, gaps:[-0.23,-0.16,-0.19,-0.21,-0.45], api:229.06, ours:228.04, note:""},
+    {name:"fliwe", th:3, gaps:[-0.16,1.07,1.03,-4.30,-9.83], api:105.80, ours:95.40, note:""}
   ],
   concl: [
-    {name:"topon", text:" 连续 4 天比我们数据多，gap 分别为 3.00%、3.20%、4.87%、4.73%。"},
-    {name:"leapmob", text:" 连续 4 天比我们数据多，gap 分别为 6.82%、5.29%、6.02%、5.36%。"},
-    {name:"advlion", text:" 连续 3 天比我们数据多，gap 分别为 9.81%、10.30%、4.65%。"},
-    {name:"intenze", text:" 连续 5 天比我们数据少，gap 分别为 180.00%、172.73%、16.67%、18.82%、17.46%。"},
+    {name:"topon", text:" 连续 3 天比我们数据多，gap 分别为 3.20%、4.87%、4.73%。"},
+    {name:"advlion", text:" 连续 4 天比我们数据多，gap 分别为 9.81%、10.30%、4.65%、5.11%。"},
+    {name:"leapmob", text:" 连续 3 天比我们数据多，gap 分别为 5.29%、6.02%、5.36%。"},
+    {name:"intenze", text:" 连续 5 天比我们数据少，gap 分别为 172.73%、16.67%、18.82%、17.46%、5.70%。"},
     {name:"edge226", text:" 连续 3 天比我们数据少，gap 分别为 4.55%、3.35%、4.36%。"},
-    {name:"fliwe", text:" 12-27 比我们数据多，gap 为 4.30%。"}
+    {name:"fliwe", text:" 连续 2 天比我们数据多，gap 分别为 4.30%、9.83%。"}
   ]
 };
 
@@ -182,24 +182,24 @@ window.DASH_API = {
 <script>
 // 无渠道 API 的 ADX 家族 —— ADX 对数结果，只读展示
 window.DASH_NOAPI = {
-  cutoff: "2026-12-27",
+  cutoff: "2026-12-28",
   families: [
-    {name:"mobupps", lastPartner:"12-21", lastOurs:"12-27", blank:6, firstDate:"12-22", first:235.03, last:191.37, pct:-18.58, gap:-0.84, note:""},
-    {name:"geniee", lastPartner:"12-24", lastOurs:"12-27", blank:3, firstDate:"12-25", first:46.38, last:43.39, pct:-6.45, gap:-3.09, note:""},
-    {name:"speeddata", lastPartner:"12-22", lastOurs:"12-27", blank:5, firstDate:"12-23", first:66.26, last:22.15, pct:-66.57, gap:1.24, note:""},
-    {name:"apkpure", lastPartner:"12-17", lastOurs:"12-27", blank:10, firstDate:"12-18", first:199.45, last:253.19, pct:26.94, gap:4.93, note:""},
-    {name:"mobikok", lastPartner:"12-22", lastOurs:"12-27", blank:5, firstDate:"12-23", first:56.24, last:55.3, pct:-1.67, gap:-0.58, note:""},
-    {name:"display_adx", lastPartner:"12-26", lastOurs:"12-27", blank:1, firstDate:"12-27", first:219.89, last:219.89, pct:0, gap:-12.63, note:""},
-    {name:"flatads", lastPartner:"12-22", lastOurs:"12-27", blank:5, firstDate:"12-23", first:1479.43, last:2031.15, pct:37.29, gap:-2.7, note:""}
+    {name:"mobupps", lastPartner:"12-21", lastOurs:"12-28", blank:7, firstDate:"12-22", first:235.03, last:174.24, pct:-25.86, gap:-0.84, note:""},
+    {name:"geniee", lastPartner:"12-24", lastOurs:"12-28", blank:4, firstDate:"12-25", first:46.38, last:34.17, pct:-26.32, gap:-3.08, note:""},
+    {name:"speeddata", lastPartner:"12-22", lastOurs:"12-28", blank:6, firstDate:"12-23", first:66.26, last:46.48, pct:-29.85, gap:1.24, note:""},
+    {name:"apkpure", lastPartner:"12-27", lastOurs:"12-28", blank:1, firstDate:"12-28", first:203.77, last:203.77, pct:0, gap:0.46, note:""},
+    {name:"mobikok", lastPartner:"12-22", lastOurs:"12-28", blank:6, firstDate:"12-23", first:56.24, last:57.47, pct:2.19, gap:-0.58, note:""},
+    {name:"display_adx", lastPartner:"12-27", lastOurs:"12-28", blank:1, firstDate:"12-28", first:481.89, last:481.89, pct:0, gap:-0.65, note:""},
+    {name:"flatads", lastPartner:"12-22", lastOurs:"12-28", blank:6, firstDate:"12-23", first:1479.43, last:1850.99, pct:25.12, gap:-2.7, note:""}
   ],
   concl: [
-    {name:"apkpure", text:" 近 10 天未更新数据，消耗上涨约 26.94%。"},
-    {name:"mobupps", text:" 近 6 天未更新数据，消耗下降约 18.58%。"},
-    {name:"speeddata", text:" 近 5 天未更新数据，消耗下降约 66.57%。"},
-    {name:"mobikok", text:" 近 5 天未更新数据，消耗下降约 1.67%。"},
-    {name:"flatads", text:" 近 5 天未更新数据，消耗上涨约 37.29%。"},
-    {name:"geniee", text:" 近 3 天未更新数据，消耗下降约 6.45%。 在 12-24 的数据比我们多，gap 为 3.09%。"},
-    {name:"display_adx", text:" 只差 1 天未达 3 天。 在 12-26 的数据比我们多，gap 为 12.63%。"}
+    {name:"mobupps", text:" 近 7 天未更新数据，消耗下降约 25.86%。"},
+    {name:"speeddata", text:" 近 6 天未更新数据，消耗下降约 29.85%。"},
+    {name:"mobikok", text:" 近 6 天未更新数据，消耗上涨约 2.19%。"},
+    {name:"flatads", text:" 近 6 天未更新数据，消耗上涨约 25.12%。"},
+    {name:"geniee", text:" 近 4 天未更新数据，消耗下降约 26.32%。 在 12-24 的数据比我们多，gap 为 3.08%。"},
+    {name:"apkpure", text:" 只差 1 天未达 3 天。"},
+    {name:"display_adx", text:" 只差 1 天未达 3 天。"}
   ]
 };
 
